@@ -1,8 +1,6 @@
 import os
 import sys
 import json
-import time
-from typing import Optional
 
 # Load the optional training dependencies; the script can also run a clearly marked demo path.
 try:
@@ -22,9 +20,8 @@ def run_lora_finetuning(
     batch_size: int = 4
 ):
     """
-    Executes a Parameter-Efficient Fine-Tuning (PEFT) pipeline using LoRA (Low-Rank Adaptation).
-    If the full machine learning stack is not installed, it gracefully runs a high-fidelity
-    simulation to verify pipeline structure and logic without crashing.
+    Run LoRA fine-tuning when the Hugging Face training stack is available.
+    Otherwise, print a clearly labelled demo run without creating model weights.
     """
     print("=" * 60)
     print("[*] Zenith LLMOps: Parameter-Efficient Fine-Tuning (PEFT / LoRA)")
@@ -48,34 +45,21 @@ def run_lora_finetuning(
         print("[*] Transitioning to training simulation mode...")
         print("[*] [Instructional Note] On a CUDA-equipped cluster, this script executes native LoRA fine-tuning.")
         
-        # Simulating Training Epochs with Metrics
+        # Show progress only. These are not training metrics.
         for epoch in range(1, epochs + 1):
-            print(f"\n[*] [Simulation] Epoch {epoch}/{epochs} initialized...")
+            print(f"\n[Simulation] Epoch {epoch}/{epochs}")
             for step in range(1, 5):
-                time.sleep(0.3)
-                loss = 2.45 - (epoch * 0.4) - (step * 0.05)
-                loss = max(0.12, round(loss, 4))
-                learning_rate = round(5e-5 * ((epochs - epoch + 1) / epochs), 7)
-                print(f"   Step {step*10}/40 | Loss: {loss} | LR: {learning_rate} | Grad Norm: 0.82")
-                
-        print("\n[*] Saving PEFT adapter weights and tokenizer assets...")
+                print(f"  Demo step {step}/4")
+
         os.makedirs(output_dir, exist_ok=True)
-        
-        # Write placeholder files for the demo; these are not trained model weights.
-        with open(os.path.join(output_dir, "adapter_config.json"), "w") as f:
-            json.dump({
-                "peft_type": "LORA",
-                "r": 8,
-                "lora_alpha": 16,
-                "lora_dropout": 0.05,
-                "target_modules": ["q_proj", "v_proj"],
-                "base_model_name_or_path": base_model_id
-            }, f, indent=2)
-            
-        with open(os.path.join(output_dir, "adapter_model.bin"), "w") as f:
-            f.write("Zenith Simulated Adapter Weights binary format.")
-            
-        print(f"[*] PEFT weights successfully saved to: {output_dir}")
+        notice_path = os.path.join(output_dir, "SIMULATION_ONLY.txt")
+        with open(notice_path, "w", encoding="utf-8") as f:
+            f.write(
+                "This directory was created by the demo fallback. "
+                "No model training occurred and no adapter weights were produced.\\n"
+            )
+
+        print(f"[Simulation] No trained adapter was produced. See {notice_path}.")
         print("=" * 60)
         return
 
