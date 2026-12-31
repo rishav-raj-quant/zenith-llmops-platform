@@ -4,7 +4,7 @@ import json
 import time
 from typing import Optional
 
-# Production-grade import wrapper to handle cases where GPUS / CUDA drivers are missing
+# Load the optional training dependencies; the script can also run a clearly marked demo path.
 try:
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer, TrainingArguments
@@ -45,7 +45,7 @@ def run_lora_finetuning(
     # 2. Check for PyTorch & HF Stack availability
     if not HAS_HF_STACK:
         print("\n[!] Hugging Face SFT/PEFT dependencies or GPU drivers not fully loaded on this host.")
-        print("[*] Transitioning to High-Fidelity Training Simulation Mode...")
+        print("[*] Transitioning to training simulation mode...")
         print("[*] [Instructional Note] On a CUDA-equipped cluster, this script executes native LoRA fine-tuning.")
         
         # Simulating Training Epochs with Metrics
@@ -61,7 +61,7 @@ def run_lora_finetuning(
         print("\n[*] Saving PEFT adapter weights and tokenizer assets...")
         os.makedirs(output_dir, exist_ok=True)
         
-        # Write dummy adapter configuration and weights files to simulate completion
+        # Write placeholder files for the demo; these are not trained model weights.
         with open(os.path.join(output_dir, "adapter_config.json"), "w") as f:
             json.dump({
                 "peft_type": "LORA",
