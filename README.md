@@ -14,9 +14,9 @@ Zenith is a local LLMOps project that brings together a data-ingestion script, a
 
 ## Fine-tuning: read this before using the saved weights
 
-If the Hugging Face training dependencies are unavailable, `fine_tune.py` enters a simulation branch. That branch prints synthetic loss values and writes dummy adapter configuration/weight files so the workflow can be demonstrated. Those files are not a trained model and must not be loaded or described as fine-tuned weights.
+If the Hugging Face training dependencies are unavailable, `fine_tune.py` enters a clearly labelled demo branch. It prints demo progress only and writes a `SIMULATION_ONLY.txt` notice; it does not create trained weights.
 
-The repository includes files under `data_pipeline/fine_tuned_weights/`; check their origin before using them. A real training run should record the base model, dataset, hardware, package versions, training settings and evaluation results.
+The repository already contains files under `data_pipeline/fine_tuned_weights/` from an earlier simulation fallback. Treat those files as placeholders, not as a trained adapter, and do not load them. A real training run should record the base model, dataset, hardware, package versions, training settings and evaluation results.
 
 ## Gateway behavior
 
