@@ -15,8 +15,10 @@ from app.evaluator import LLMJudgeEvaluator
 from app.router import AdaptiveFailoverRouter
 
 app = FastAPI(
-    title="Zenith LLMOps Resilient Gateway",
-    description="Enterprise-grade, high-performance LLMOps semantic API gateway & telemetry logger.",
+    title="Zenith LLMOps Gateway Prototype",
+
+    description="Local LLM gateway demo with routing rules, guardrails, caching and telemetry.",
+
     version="1.0.0"
 )
 
